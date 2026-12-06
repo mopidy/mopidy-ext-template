@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# No permissions by default; each job requests what it needs.
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  main:
+    name: Render and check
+    runs-on: ubuntu-26.04
+    # Deliberately unpinned: this is our own image, and we always want the
+    # latest version of it.
+    container: ghcr.io/mopidy/ci:latest # zizmor: ignore[unpinned-images]
+    permissions:
+      contents: read # Check out the repository.
+    env:
+      PROJECT: /tmp/mopidy-example
+      UV_PYTHON_PREFERENCE: only-managed
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
+      # The container user does not own the checkout, and Copier runs Git on it.
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: uv python install 3.13 3.14 3.15
+      - run: uv run --script test-render.py --dst "$PROJECT"
+      # setuptools-scm needs a Git repo to get the version of the project.
+      - run: |
+          git init -q
+          git add -A
+          git -c user.name=CI -c user.email=ci@localhost commit -q -m "Render template"
+        working-directory: ${{ env.PROJECT }}
+      - run: uvx --with tox-uv tox run --skip-env ruff-check
+        working-directory: ${{ env.PROJECT }}
+      # The skeleton has TODO markers and commented-out example code on
+      # purpose, so a new extension starts with these lints.
+      - run: uv run --only-group ruff ruff check --ignore ERA001,FIX002,RET504,RUF100 .
+        working-directory: ${{ env.PROJECT }}

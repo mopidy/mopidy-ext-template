@@ -15,9 +15,10 @@ def test_get_config_schema() -> None:
 
     schema = ext.get_config_schema()
 
-    # TODO Test the content of your config schema
+    assert "enabled" in schema
+    # TODO: Test the content of your config schema
     # assert "username" in schema
     # assert "password" in schema
 
 
-# TODO Write more tests
+# TODO: Write more tests
