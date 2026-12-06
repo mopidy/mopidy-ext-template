@@ -23,6 +23,8 @@ The template sets up a project with:
   [Codecov](https://codecov.io/),
 - `.github/workflows/release.yml`: a GitHub Actions workflow for automatically
   publishing the extension to PyPI when a GitHub Release is created.
+- `.github/renovate.json`: a [Renovate](https://docs.renovatebot.com/) config
+  that opens a PR with `copier update` when this template has a new release.
 
 ## Creating a Mopidy extension
 
