@@ -1,0 +1,13 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "github>mopidy/infra//renovate/base",
+    "github>mopidy/infra//renovate/linters"
+  ],
+  "github-actions": {
+    "managerFilePatterns": ["/^template/\\.github/workflows/[^/]+\\.ya?ml\\.jinja$/"]
+  },
+  "pep621": {
+    "managerFilePatterns": ["/^template/pyproject\\.toml\\.jinja$/"]
+  }
+}

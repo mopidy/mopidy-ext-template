@@ -14,7 +14,7 @@ The template sets up a project with:
 
   - packaging and distribution with [setuptools](https://setuptools.pypa.io/),
   - testing with [pytest](https://pytest.org/),
-  - type checking with [Pyright](https://microsoft.github.io/pyright/),
+  - type checking with [ty](https://docs.astral.sh/ty/),
   - formatting and linting with [Ruff](https://docs.astral.sh/ruff/),
   - multi-environment testing with [tox](https://tox.wiki/),
 
@@ -23,6 +23,8 @@ The template sets up a project with:
   [Codecov](https://codecov.io/),
 - `.github/workflows/release.yml`: a GitHub Actions workflow for automatically
   publishing the extension to PyPI when a GitHub Release is created.
+- `.github/renovate.json`: a [Renovate](https://docs.renovatebot.com/) config
+  that opens a PR with `copier update` when this template has a new release.
 
 ## Creating a Mopidy extension
 
@@ -39,7 +41,7 @@ The template sets up a project with:
    [Copier](https://copier.readthedocs.io/) with this extension template:
 
    ```sh
-   uvx copier copy gh:mopidy/mopidy-ext-template .
+   uvx copier copy https://github.com/mopidy/mopidy-ext-template.git .
    ```
 
 3. Make your Mopidy extension do something. To learn more about creating Mopidy
@@ -61,3 +63,8 @@ uvx copier update .
 
 For details on how this works, see Copier's [update documentation
 ](https://copier.readthedocs.io/en/stable/updating/).
+
+Renovate finds new releases of this template only if `_src_path` in
+`.copier-answers.yml` is a full Git URL. If it is
+`gh:mopidy/mopidy-ext-template`, change it to
+`https://github.com/mopidy/mopidy-ext-template.git`.
