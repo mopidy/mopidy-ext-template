@@ -41,7 +41,7 @@ The template sets up a project with:
    [Copier](https://copier.readthedocs.io/) with this extension template:
 
    ```sh
-   uvx copier copy gh:mopidy/mopidy-ext-template .
+   uvx copier copy https://github.com/mopidy/mopidy-ext-template.git .
    ```
 
 3. Make your Mopidy extension do something. To learn more about creating Mopidy
@@ -63,3 +63,8 @@ uvx copier update .
 
 For details on how this works, see Copier's [update documentation
 ](https://copier.readthedocs.io/en/stable/updating/).
+
+Renovate finds new releases of this template only if `_src_path` in
+`.copier-answers.yml` is a full Git URL. If it is
+`gh:mopidy/mopidy-ext-template`, change it to
+`https://github.com/mopidy/mopidy-ext-template.git`.
