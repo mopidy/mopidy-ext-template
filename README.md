@@ -14,7 +14,7 @@ The template sets up a project with:
 
   - packaging and distribution with [setuptools](https://setuptools.pypa.io/),
   - testing with [pytest](https://pytest.org/),
-  - type checking with [Pyright](https://microsoft.github.io/pyright/),
+  - type checking with [ty](https://docs.astral.sh/ty/),
   - formatting and linting with [Ruff](https://docs.astral.sh/ruff/),
   - multi-environment testing with [tox](https://tox.wiki/),
 
